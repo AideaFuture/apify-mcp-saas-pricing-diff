@@ -1,0 +1,89 @@
+{
+  "actorSpecification": 1,
+  "fields": {
+    "url": {
+      "type": "string",
+      "description": "Extracted pricing page URL."
+    },
+    "domain": {
+      "type": "string",
+      "description": "Target domain host."
+    },
+    "status": {
+      "type": "string",
+      "description": "Extraction status: ok, no_pricing_found, or error."
+    },
+    "currency": {
+      "type": "string",
+      "description": "Primary detected ISO currency code (USD, EUR, GBP, JPY, CNY, etc.) or null."
+    },
+    "billingModel": {
+      "type": "string",
+      "description": "Detected billing model: per-seat, usage-based, tiered-flat, freemium, enterprise-custom, hybrid, or unknown."
+    },
+    "billingCycles": {
+      "type": "array",
+      "description": "Detected billing cycles across tiers (monthly, yearly, one-time, custom, free)."
+    },
+    "hasFreeTier": {
+      "type": "boolean",
+      "description": "True when a permanent $0 / Free plan is detected (ignores paid 'free trial' labels)."
+    },
+    "hasEnterpriseContact": {
+      "type": "boolean",
+      "description": "True when an Enterprise / Contact Sales / Custom pricing tier is detected."
+    },
+    "tiers": {
+      "type": "array",
+      "description": "Structured pricing tiers ({ name, monthlyPrice, yearlyPrice, rawPriceText, currency, billingCycle, perSeat, features[] })."
+    },
+    "confidence": {
+      "type": "number",
+      "description": "Extraction confidence score (0.0 to 1.0) based on structured signals."
+    },
+    "sources": {
+      "type": "array",
+      "description": "Signal sources used (json-ld, html-cards, text-prices)."
+    },
+    "summary": {
+      "type": "string",
+      "description": "Concise single-line pricing digest for diffing and MCP tool replies."
+    },
+    "tokenOptimizedMarkdown": {
+      "type": "string",
+      "description": "Compact Markdown table (<2.5 KB total item budget) for LLM context windows."
+    }
+  },
+  "views": {
+    "overview": {
+      "title": "SaaS Pricing Digest",
+      "transformation": {
+        "fields": [
+          "domain",
+          "status",
+          "currency",
+          "billingModel",
+          "hasFreeTier",
+          "hasEnterpriseContact",
+          "confidence",
+          "tiers",
+          "summary"
+        ]
+      },
+      "display": {
+        "component": "table",
+        "properties": {
+          "domain": { "label": "Domain", "format": "text" },
+          "status": { "label": "Status", "format": "text" },
+          "currency": { "label": "Currency", "format": "text" },
+          "billingModel": { "label": "Model", "format": "text" },
+          "hasFreeTier": { "label": "Free Tier", "format": "boolean" },
+          "hasEnterpriseContact": { "label": "Enterprise", "format": "boolean" },
+          "confidence": { "label": "Confidence", "format": "number" },
+          "tiers": { "label": "Tiers", "format": "array" },
+          "summary": { "label": "Summary", "format": "text" }
+        }
+      }
+    }
+  }
+}
