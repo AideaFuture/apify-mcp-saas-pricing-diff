@@ -1,0 +1,29 @@
+{
+  "name": "apify-mcp-saas-pricing-diff",
+  "version": "1.0.0",
+  "description": "Zero-browser, zero-dependency Apify Actor & MCP tool that extracts structured SaaS pricing tiers, currencies, billing cycles, free-tier & enterprise signals into compact (<2.5 KB) JSON digests.",
+  "type": "module",
+  "license": "MIT",
+  "author": "AideaFuture",
+  "main": "src/main.mjs",
+  "engines": {
+    "node": ">=20.0.0"
+  },
+  "scripts": {
+    "start": "node src/main.mjs",
+    "local": "node src/main.mjs --local",
+    "test": "node --test test/pricing-parser.test.mjs",
+    "check": "node --check src/ssrf-guard.mjs && node --check src/pricing-parser.mjs && node --check src/main.mjs && node --check test/pricing-parser.test.mjs"
+  },
+  "keywords": [
+    "apify",
+    "mcp",
+    "saas",
+    "pricing",
+    "competitive-intelligence",
+    "json-ld",
+    "schema-org",
+    "zero-dependency",
+    "ai-agent"
+  ]
+}
