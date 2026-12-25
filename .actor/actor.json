@@ -1,0 +1,16 @@
+{
+  "actorSpecification": 1,
+  "name": "apify-mcp-saas-pricing-diff",
+  "title": "MCP SaaS Pricing Page Structured Extractor & Diff Digest",
+  "description": "Zero-browser, zero-dependency Apify Actor & MCP tool that extracts structured SaaS pricing tiers, currencies (USD/EUR/GBP/JPY/CNY), billing cycles, free-tier flags, enterprise signals, and confidence scores into compact (<2.5 KB) JSON optimized for sales agents, competitive intel, and mcp.apify.com.",
+  "version": "1.0",
+  "buildTag": "latest",
+  "meta": {
+    "templateId": "js-start"
+  },
+  "dockerfile": "../Dockerfile",
+  "input": "./input_schema.json",
+  "storages": {
+    "dataset": "./dataset_schema.json"
+  }
+}
