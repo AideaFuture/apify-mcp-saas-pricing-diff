@@ -1,0 +1,44 @@
+{
+  "title": "MCP SaaS Pricing Page Extractor Input",
+  "description": "Extract structured SaaS pricing plans, currencies, billing cycles, free-tier & enterprise flags into compact (<2.5 KB) JSON for AI agents and competitive pricing diffs.",
+  "type": "object",
+  "schemaVersion": 1,
+  "properties": {
+    "urls": {
+      "title": "Pricing Page URLs",
+      "type": "array",
+      "description": "List of public HTTP/HTTPS SaaS pricing page URLs to analyze.",
+      "editor": "stringList",
+      "default": ["https://vercel.com/pricing"],
+      "prefill": ["https://vercel.com/pricing"]
+    },
+    "timeoutMs": {
+      "title": "Request Timeout (ms)",
+      "type": "integer",
+      "description": "HTTP request timeout per URL in milliseconds.",
+      "editor": "number",
+      "minimum": 1000,
+      "maximum": 25000,
+      "default": 8000,
+      "prefill": 8000
+    },
+    "maxHtmlBytes": {
+      "title": "Max HTML Bytes per Page",
+      "type": "integer",
+      "description": "Upper byte ceiling read per pricing page before parsing (protects memory and latency).",
+      "editor": "number",
+      "minimum": 16384,
+      "maximum": 2000000,
+      "default": 500000,
+      "prefill": 500000
+    },
+    "includeMarkdownSummary": {
+      "title": "Include Agent-Ready Markdown Summary",
+      "type": "boolean",
+      "description": "Include a compact tokenOptimizedMarkdown pricing table summary.",
+      "editor": "checkbox",
+      "default": true
+    }
+  },
+  "required": ["urls"]
+}
