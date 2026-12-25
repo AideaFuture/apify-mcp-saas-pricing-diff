@@ -1,0 +1,18 @@
+[
+  {
+    "actor-start": {
+      "eventTitle": "Actor run start",
+      "eventDescription": "Flat base fee to initialize the zero-browser runtime.",
+      "eventPriceUsd": 0.001,
+      "isPrimaryEvent": false
+    }
+  },
+  {
+    "pricing-page-extracted": {
+      "eventTitle": "SaaS pricing page extracted",
+      "eventDescription": "Charged once per successfully fetched & parsed pricing page returning a compact <2.5 KB JSON digest. SSRF-blocked or invalid URLs are never charged.",
+      "eventPriceUsd": 0.01,
+      "isPrimaryEvent": true
+    }
+  }
+]
